@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800;900&family=Allura&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=3">
+<link rel="stylesheet" href="assets/styles.css?v=4">
 <!-- Meta Pixel (same ID as the Zoho LandingPage) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2166339757600112');fbq('track','PageView');</script>
 <!-- Zoho PageSense + ad capture (same as the Zoho LandingPage) -->
@@ -29,9 +29,12 @@ window.pagesense=window.pagesense||[];function zfLoad(f){if(!f.getAttribute('src
 <header>
   <div class="wrap hdr">
     <img class="logo" src="assets/img/logo-pt.png" alt="JCS Agency — Aceleradora de empresas de limpeza" width="576" height="263">
+    <div class="top">
     <nav class="lang" aria-label="Idioma / Language">
       <a href="./" aria-current="page" hreflang="pt-BR">Português</a><span aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en">English</a>
     </nav>
+    <a class="tel" href="tel:+14702078481" onclick="window.fbq&&fbq('track','Contact')">470.207.8481</a>
+    </div>
     <a class="btn" href="#fale-com-a-yara">Fale com a Yara</a>
   </div>
 </header>
@@ -140,7 +143,8 @@ addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=
 </dialog>
 <dialog id="guia" aria-labelledby="guia-t" data-auto>
   <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
-  <h2 id="guia-t">Receba o guia gratuito</h2>
+  <h2 id="guia-t">Comece com nosso guia gratuito.</h2>
+  <div class="offer"><img src="assets/img/guide-pt.jpg" width="490" height="600" alt="" loading="lazy"><p>Um checklist de marketing, vendas e organização para identificar seu próximo passo.</p></div>
   <div class="zfw" style="--h:230px"><iframe class="zf" onload="zfLoad(this)" title="Guia gratuito — formulário" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuiaPT/formperma/XERrDFa0wCx4e80RU2QFD5dDHMhcSBaK7IDW2XPf4sM?zf_rszfm=1"></iframe></div>
   <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
 </dialog>
