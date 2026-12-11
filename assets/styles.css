@@ -5,7 +5,7 @@
   --display:"Anton","Oswald","Arial Narrow",Impact,sans-serif;
   --body:"Montserrat","Segoe UI",Arial,sans-serif;
   --script:"Allura","Brush Script MT",cursive;
-  color-scheme:light;
+  color-scheme:only light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -128,5 +128,18 @@ html:has(dialog[open]){overflow:hidden}
 @media (max-width:860px){.sig{right:0;bottom:0;background:rgba(255,255,255,.88);padding:.6rem 16px .5rem 1rem;border-radius:16px 0 0 0}}
 dialog h2{min-height:44px;align-content:center}
 .offer{display:grid;grid-template-columns:104px minmax(0,1fr);gap:1rem;align-items:center;margin-bottom:1rem}
-.offer img{mix-blend-mode:multiply}
 @media (max-width:860px){.top{flex-direction:column-reverse;align-items:flex-end;gap:.35rem}.tel{font-size:1.3rem}}
+.hdr .logo{filter:drop-shadow(0 0 1px #fff)}
+.guide img,.offer img{filter:drop-shadow(0 6px 10px rgba(20,23,74,.25))}
+
+/* floating WhatsApp button (markup sits in the footer) */
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 6px 20px rgba(20,23,74,.35)}
+@media (max-width:860px){
+  .hero-copy,.accel h2,.intro,.talk-copy,.guide-copy{text-align:center}
+  .hero-copy,.guide-copy{justify-items:center}
+  .hero .btn,.guide .btn{justify-self:center}
+  .intro,.talk-copy p{margin-inline:auto}
+  .wa{width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0}
+  .wa img{width:34px;height:34px}
+  footer{padding-bottom:72px}
+}
