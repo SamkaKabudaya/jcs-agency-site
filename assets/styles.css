@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 var(--body)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
 p{margin:0}
@@ -72,14 +72,16 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 
 /* talk to Yara */
 .talk{padding-block:0 3rem;scroll-margin-top:90px}
-.talk-box{background:linear-gradient(135deg,var(--pale),var(--pale-2));border-radius:22px;padding:2.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5rem;align-items:center}
+.talk-box{background:linear-gradient(135deg,var(--pale),var(--pale-2));border-radius:22px;padding:1.75rem 2.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5rem;align-items:center}
 .talk h2{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--pink);margin-bottom:1rem}
 .talk-copy{border-right:3px solid var(--pink);padding-right:2.5rem}
 .talk-copy p{font-size:1.08rem;max-width:34ch}
 
-/* Zoho Forms embed slot */
-.zf{width:100%;min-height:530px;border:0;display:block;background:transparent}
-.zf-guide{min-height:200px}
+/* Zoho Forms embed, shown smaller and on white. The form theme is grey and roomy:
+   once it is fixed in Zoho Forms, drop the filter and set --s:1 */
+.zfw{--s:.8;--x:14px;--h:590px;height:calc(var(--h)*var(--s) - var(--x)*2);overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(20,23,74,.1)}
+.zf{display:block;border:0;width:calc((100% + var(--x)*2)/var(--s));height:590px;margin:calc(var(--x)*-1);transform:scale(var(--s));transform-origin:0 0;filter:brightness(1.09)}
+.talk-box>div:last-child{width:100%;max-width:460px;justify-self:center}
 
 /* guide */
 .guide{padding-block:0 3rem}
@@ -113,10 +115,10 @@ footer{background:var(--navy);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .guide .btn{justify-self:start;margin-top:.6rem}
-.consent{font-size:.85rem;color:var(--muted);margin-top:.75rem}
+.consent{line-height:1.35;font-size:.85rem;color:var(--muted);margin-top:.75rem}
 
 /* popup form */
-dialog{width:min(600px,calc(100vw - 24px));max-width:none;max-height:92dvh;overflow:auto;border:0;border-radius:22px;padding:1.5rem;background:var(--pale);color:var(--ink)}
+dialog{width:min(480px,calc(100vw - 24px));max-width:none;max-height:92dvh;overflow:auto;border:0;border-radius:22px;padding:1.5rem;background:var(--pale);color:var(--ink)}
 dialog::backdrop{background:rgba(20,23,74,.6)}
 dialog h2{font-size:clamp(1.7rem,5vw,2.3rem);color:var(--pink);margin-bottom:1rem;padding-right:3rem}
 dialog form{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:1}

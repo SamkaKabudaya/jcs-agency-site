@@ -98,7 +98,7 @@
       </div>
       <div>
         <!-- ZF:CONSULTA-PT — Zoho Forms "JCS Agency - Consulta PT" (CRM: Leads, tag JCS LP PT, Qual opção → JCS_Interest) -->
-        <iframe class="zf" title="Fale com a Yara — formulário" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1" loading="lazy"></iframe>
+        <div class="zfw"><iframe class="zf" title="Fale com a Yara — formulário" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1" loading="lazy"></iframe></div>
         <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
       </div>
     </div>
@@ -108,7 +108,7 @@
 <section class="guide">
   <div class="wrap">
     <div class="guide-box">
-      <img src="assets/img/guide.png" alt="" width="220" height="166">
+      <img src="assets/img/guide-pt.jpg" alt="Capa do guia gratuito: Mais clientes para sua empresa de limpeza" width="490" height="600" loading="lazy">
       <div class="guide-copy">
         <h2>Ainda não está pronto para conversar?</h2>
         <p class="sub">Comece com nosso guia gratuito.</p>
@@ -130,11 +130,11 @@
   </div>
 </footer>
 <script>/* Zoho Forms auto-height: the form posts "formperma|height" when ?zf_rszfm=1 */
-addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.src.indexOf(d[0])>-1)f.style.height=Math.ceil(h+15)+'px';});});</script>
+addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.contentWindow===e.source){h=Math.max(Math.ceil(h),590)+'px';f.style.height=h;f.parentNode.style.setProperty('--h',h);}});});</script>
 <dialog id="consulta" aria-labelledby="consulta-t">
   <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
   <h2 id="consulta-t">Agende sua consulta gratuita</h2>
-  <iframe class="zf" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe>
+  <div class="zfw"><iframe class="zf" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe></div>
   <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
 </dialog>
 <script>/* Popup form; without JS the button just scrolls to the form */
