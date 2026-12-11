@@ -21,6 +21,8 @@
 <!-- Zoho PageSense + ad capture (same as the Zoho LandingPage) -->
 <script src="https://cdn.pagesense.io/js/juliascleaningservicesga/f16e505b61324ab0926a47658fe21cfe.js"></script>
 <script src="https://cdn.rlets.com/capture_configs/78a/b19/022/8b04ce9a4b8c6baf6541d15.js" async></script>
+<script>/* PageSense conversions. A Zoho form navigates to its thank-you page after a successful submit, so the 2nd load of a form iframe = form sent */
+window.pagesense=window.pagesense||[];function zfLoad(f){if(!f.getAttribute('src'))return;f.n=(f.n||0)+1;if(f.n===2)pagesense.push(['trackEvent',/Gui[ad]/.test(f.src)?'jcs_guide_sent':'jcs_consult_sent']);}</script>
 </head>
 <body>
 
@@ -97,7 +99,7 @@
       </div>
       <div>
         <!-- ZF:CONSULTA-PT — Zoho Forms "JCS Agency - Consulta PT" (CRM: Leads, tag JCS LP PT, Qual opção → JCS_Interest) -->
-        <div class="zfw"><iframe class="zf" title="Fale com a Yara — formulário" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1" loading="lazy"></iframe></div>
+        <div class="zfw"><iframe class="zf" onload="zfLoad(this)" title="Fale com a Yara — formulário" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1" loading="lazy"></iframe></div>
         <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
       </div>
     </div>
@@ -133,13 +135,13 @@ addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=
 <dialog id="consulta" aria-labelledby="consulta-t">
   <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
   <h2 id="consulta-t">Agende sua consulta gratuita</h2>
-  <div class="zfw"><iframe class="zf" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe></div>
+  <div class="zfw"><iframe class="zf" onload="zfLoad(this)" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe></div>
   <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
 </dialog>
 <dialog id="guia" aria-labelledby="guia-t" data-auto>
   <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
   <h2 id="guia-t">Receba o guia gratuito</h2>
-  <div class="zfw" style="--h:230px"><iframe class="zf" title="Guia gratuito — formulário" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuiaPT/formperma/XERrDFa0wCx4e80RU2QFD5dDHMhcSBaK7IDW2XPf4sM?zf_rszfm=1"></iframe></div>
+  <div class="zfw" style="--h:230px"><iframe class="zf" onload="zfLoad(this)" title="Guia gratuito — formulário" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuiaPT/formperma/XERrDFa0wCx4e80RU2QFD5dDHMhcSBaK7IDW2XPf4sM?zf_rszfm=1"></iframe></div>
   <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
 </dialog>
 <script>/* Popup form; without JS the button just scrolls to the form */

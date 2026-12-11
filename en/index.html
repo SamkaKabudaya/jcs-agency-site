@@ -21,6 +21,8 @@
 <!-- Zoho PageSense + ad capture (same as the Zoho LandingPage) -->
 <script src="https://cdn.pagesense.io/js/juliascleaningservicesga/f16e505b61324ab0926a47658fe21cfe.js"></script>
 <script src="https://cdn.rlets.com/capture_configs/78a/b19/022/8b04ce9a4b8c6baf6541d15.js" async></script>
+<script>/* PageSense conversions. A Zoho form navigates to its thank-you page after a successful submit, so the 2nd load of a form iframe = form sent */
+window.pagesense=window.pagesense||[];function zfLoad(f){if(!f.getAttribute('src'))return;f.n=(f.n||0)+1;if(f.n===2)pagesense.push(['trackEvent',/Gui[ad]/.test(f.src)?'jcs_guide_sent':'jcs_consult_sent']);}</script>
 </head>
 <body>
 
@@ -97,7 +99,7 @@
       </div>
       <div>
         <!-- ZF:CONSULT-EN — Zoho Forms "JCS Agency - Consult EN" (CRM: Leads, tag JCS LP EN) -->
-        <div class="zfw"><iframe class="zf" title="Talk to Yara — form" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1" loading="lazy"></iframe></div>
+        <div class="zfw"><iframe class="zf" onload="zfLoad(this)" title="Talk to Yara — form" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1" loading="lazy"></iframe></div>
         <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
       </div>
     </div>
@@ -133,13 +135,13 @@ addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=
 <dialog id="consult" aria-labelledby="consult-t">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <h2 id="consult-t">Book your free consultation</h2>
-  <div class="zfw"><iframe class="zf" title="Book your free consultation — form" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1"></iframe></div>
+  <div class="zfw"><iframe class="zf" onload="zfLoad(this)" title="Book your free consultation — form" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1"></iframe></div>
   <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
 </dialog>
 <dialog id="guide" aria-labelledby="guide-t" data-auto>
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <h2 id="guide-t">Get the free guide</h2>
-  <div class="zfw" style="--h:230px"><iframe class="zf" title="Free guide — form" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuideEN/formperma/TTsDgFlywyTiDAVHU94ohHnWXcA3a3i8TRy81Q0DfG8?zf_rszfm=1"></iframe></div>
+  <div class="zfw" style="--h:230px"><iframe class="zf" onload="zfLoad(this)" title="Free guide — form" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuideEN/formperma/TTsDgFlywyTiDAVHU94ohHnWXcA3a3i8TRy81Q0DfG8?zf_rszfm=1"></iframe></div>
   <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
 </dialog>
 <script>/* Popup form; without JS the button just scrolls to the form */
