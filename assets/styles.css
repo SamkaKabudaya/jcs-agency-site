@@ -53,8 +53,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .sec-title h2{font:900 clamp(1.9rem,5vw,3.6rem) var(--body);text-transform:none;color:var(--pink);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(20,23,74,.08);padding:1.5rem;display:grid;grid-template-columns:72px minmax(0,1fr);gap:1rem;align-items:start}
-.badge{width:72px;height:72px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
-.badge svg{width:38px;height:38px}
+.badge{width:72px;height:72px}
 .card h3{font-size:1.55rem;color:var(--navy);margin-bottom:.5rem}
 .card p{font-size:.95rem}
 
@@ -67,7 +66,6 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .pillars{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 .pillars li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:.9rem;align-items:center;background:var(--pale);border-radius:29px 14px 14px 29px;padding:.35rem 1rem .35rem .35rem}
 .pillars .badge{width:48px;height:48px}
-.pillars .badge svg{width:26px;height:26px}
 .pillars b{font-weight:800;color:var(--navy)}
 .video{position:relative;display:block;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,23,74,.15);aspect-ratio:16/9;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -97,7 +95,7 @@ footer{background:var(--navy);color:#fff}
 .ftr .phone{font:400 1.7rem var(--display);letter-spacing:.02em;text-decoration:none}
 .ftr .priv{font-weight:600}
 .wa{display:inline-flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:.6rem 1.3rem;border-radius:999px}
-.wa svg{width:22px;height:22px;fill:#fff}
+.wa img{width:24px;height:24px}
 
 @media (max-width:860px){
   .tagline,.hdr .btn{display:none}
