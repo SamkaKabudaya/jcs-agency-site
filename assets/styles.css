@@ -114,3 +114,4 @@ footer{background:var(--navy);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .guide .btn{justify-self:start;margin-top:.6rem}
+.consent{font-size:.85rem;color:var(--muted);margin-top:.75rem}
