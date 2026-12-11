@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800;900&family=Allura&display=swap">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=2">
 <!-- Meta Pixel (same ID as the Zoho LandingPage) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2166339757600112');fbq('track','PageView');</script>
 <!-- Zoho PageSense + ad capture (same as the Zoho LandingPage) -->
@@ -113,8 +113,8 @@
         <h2>Ainda não está pronto para conversar?</h2>
         <p class="sub">Comece com nosso guia gratuito.</p>
         <p>Um checklist de marketing, vendas e organização para identificar seu próximo passo.</p>
-        <!-- ZF:GUIA-PT — Zoho Forms not built yet: WhatsApp button is the fallback -->
-        <a class="btn" href="https://wa.me/14702078481?text=Ol%C3%A1%21%20Quero%20receber%20o%20guia%20gratuito%20da%20JCS%20Agency." target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Contact')">Receber o guia pelo WhatsApp</a>
+        <!-- ZF:GUIA-PT — Zoho Forms "JCS Agency - Guia PT" (CRM: Leads, tag JCS LP Guide), opens in a popup -->
+        <a class="btn" data-popup="guia" aria-haspopup="dialog" href="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuiaPT/formperma/XERrDFa0wCx4e80RU2QFD5dDHMhcSBaK7IDW2XPf4sM">Receber o guia</a>
       </div>
     </div>
   </div>
@@ -130,16 +130,24 @@
   </div>
 </footer>
 <script>/* Zoho Forms auto-height: the form posts "formperma|height" when ?zf_rszfm=1 */
-addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.contentWindow===e.source){h=Math.max(Math.ceil(h),590)+'px';f.style.height=h;f.parentNode.style.setProperty('--h',h);}});});</script>
+addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.contentWindow===e.source){h=Math.max(Math.ceil(h),+f.dataset.min||590)+'px';f.style.height=h;f.parentNode.style.setProperty('--h',h);}});});</script>
 <dialog id="consulta" aria-labelledby="consulta-t">
   <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
   <h2 id="consulta-t">Agende sua consulta gratuita</h2>
   <div class="zfw"><iframe class="zf" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe></div>
   <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
 </dialog>
+<dialog id="guia" aria-labelledby="guia-t" data-auto>
+  <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
+  <h2 id="guia-t">Receba o guia gratuito</h2>
+  <div class="zfw" style="--h:230px"><iframe class="zf" title="Guia gratuito — formulário" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuiaPT/formperma/XERrDFa0wCx4e80RU2QFD5dDHMhcSBaK7IDW2XPf4sM?zf_rszfm=1"></iframe></div>
+  <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
+</dialog>
 <script>/* Popup form; without JS the button just scrolls to the form */
 document.querySelectorAll('[data-popup]').forEach(function(b){var d=document.getElementById(b.dataset.popup);if(!d||!d.showModal)return;
 b.addEventListener('click',function(e){e.preventDefault();var f=d.querySelector('iframe');if(!f.src)f.src=f.dataset.src;d.showModal();});
 d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});});</script>
+<script>/* Guide offer: opens by itself once per visitor, after 25 s, if no other popup is open and no form is being filled in */
+setTimeout(function(){var d=document.querySelector('dialog[data-auto]');try{if(!d||localStorage.jcsGuide||document.querySelector('dialog[open]')||(document.activeElement&&document.activeElement.tagName==='IFRAME'))return;localStorage.jcsGuide=1;}catch(e){return;}var b=document.querySelector('[data-popup="'+d.id+'"]');if(b)b.click();},25000);</script>
 </body>
 </html>

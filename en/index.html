@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800;900&family=Allura&display=swap">
-<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/styles.css?v=2">
 <!-- Meta Pixel (same ID as the Zoho LandingPage) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2166339757600112');fbq('track','PageView');</script>
 <!-- Zoho PageSense + ad capture (same as the Zoho LandingPage) -->
@@ -43,7 +43,7 @@
       <div class="rule"></div>
       <p class="tag">More clients. More money.</p>
       <p class="lead">Want to fill your schedule or learn how to win your own clients? JCS Agency gives you three options.</p>
-      <a class="btn" href="#talk-to-yara">Book your free consultation</a>
+      <a class="btn" data-popup="consult" aria-haspopup="dialog" href="#talk-to-yara">Book your free consultation</a>
     </div>
     <div class="hero-pic">
       <img src="../assets/img/hero.jpg" alt="Yara Santos with outstretched arms and miniature houses" width="1448" height="1086">
@@ -97,8 +97,9 @@
         <p>During your free consultation, we’ll ask what you’re looking for and explain how the option you’re most interested in works.</p>
       </div>
       <div>
-        <!-- ZF:CONSULT-EN — Zoho Forms not built yet: WhatsApp button is the fallback -->
-        <a class="btn" href="https://wa.me/14702078481?text=Hi%21%20I%27d%20like%20to%20book%20a%20free%20consultation%20with%20Yara." target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Contact')">Message Yara on WhatsApp</a>
+        <!-- ZF:CONSULT-EN — Zoho Forms "JCS Agency - Consult EN" (CRM: Leads, tag JCS LP EN) -->
+        <div class="zfw"><iframe class="zf" title="Talk to Yara — form" src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1" loading="lazy"></iframe></div>
+        <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
       </div>
     </div>
   </div>
@@ -107,13 +108,13 @@
 <section class="guide">
   <div class="wrap">
     <div class="guide-box">
-      <img src="../assets/img/guide.png" alt="" width="220" height="166">
+      <img class="cover" src="../assets/img/guide-en.jpg" alt="Cover of the free Growth Guide: More clients for your cleaning business" width="980" height="1268" loading="lazy">
       <div class="guide-copy">
         <h2>Not ready to talk yet?</h2>
         <p class="sub">Start with our free guide.</p>
         <p>A marketing, sales, and management checklist to help you identify your next step.</p>
-        <!-- ZF:GUIDE-EN — Zoho Forms not built yet: WhatsApp button is the fallback -->
-        <a class="btn" href="https://wa.me/14702078481?text=Hi%21%20I%27d%20like%20the%20free%20JCS%20Agency%20guide." target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Contact')">Get the guide on WhatsApp</a>
+        <!-- ZF:GUIDE-EN — Zoho Forms "JCS Agency - Guide EN" (CRM: Leads, tag JCS LP Guide EN), opens in a popup -->
+        <a class="btn" data-popup="guide" aria-haspopup="dialog" href="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuideEN/formperma/TTsDgFlywyTiDAVHU94ohHnWXcA3a3i8TRy81Q0DfG8">Get the guide</a>
       </div>
     </div>
   </div>
@@ -129,6 +130,24 @@
   </div>
 </footer>
 <script>/* Zoho Forms auto-height: the form posts "formperma|height" when ?zf_rszfm=1 */
-addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.src.indexOf(d[0])>-1)f.style.height=Math.ceil(h+15)+'px';});});</script>
+addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.contentWindow===e.source){h=Math.max(Math.ceil(h),+f.dataset.min||590)+'px';f.style.height=h;f.parentNode.style.setProperty('--h',h);}});});</script>
+<dialog id="consult" aria-labelledby="consult-t">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="consult-t">Book your free consultation</h2>
+  <div class="zfw"><iframe class="zf" title="Book your free consultation — form" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultEN/formperma/EutvQIOJ6GAbq7CYinbcd5SSsBiR-QOQiPzuX-yzjmI?zf_rszfm=1"></iframe></div>
+  <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-t" data-auto>
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="guide-t">Get the free guide</h2>
+  <div class="zfw" style="--h:230px"><iframe class="zf" title="Free guide — form" data-min="200" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyGuideEN/formperma/TTsDgFlywyTiDAVHU94ohHnWXcA3a3i8TRy81Q0DfG8?zf_rszfm=1"></iframe></div>
+  <p class="consent">By submitting, you agree to receive SMS messages from JCS Agency. Reply STOP to opt out.</p>
+</dialog>
+<script>/* Popup form; without JS the button just scrolls to the form */
+document.querySelectorAll('[data-popup]').forEach(function(b){var d=document.getElementById(b.dataset.popup);if(!d||!d.showModal)return;
+b.addEventListener('click',function(e){e.preventDefault();var f=d.querySelector('iframe');if(!f.src)f.src=f.dataset.src;d.showModal();});
+d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});});</script>
+<script>/* Guide offer: opens by itself once per visitor, after 25 s, if no other popup is open and no form is being filled in */
+setTimeout(function(){var d=document.querySelector('dialog[data-auto]');try{if(!d||localStorage.jcsGuide||document.querySelector('dialog[open]')||(document.activeElement&&document.activeElement.tagName==='IFRAME'))return;localStorage.jcsGuide=1;}catch(e){return;}var b=document.querySelector('[data-popup="'+d.id+'"]');if(b)b.click();},25000);</script>
 </body>
 </html>

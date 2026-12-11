@@ -80,7 +80,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 /* Zoho Forms embed, shown smaller and on white. The form theme is grey and roomy:
    once it is fixed in Zoho Forms, drop the filter and set --s:1 */
 .zfw{--s:.8;--x:14px;--h:590px;height:calc(var(--h)*var(--s) - var(--x)*2);overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(20,23,74,.1)}
-.zf{display:block;border:0;width:calc((100% + var(--x)*2)/var(--s));height:590px;margin:calc(var(--x)*-1);transform:scale(var(--s));transform-origin:0 0;filter:brightness(1.09)}
+.zf{display:block;border:0;width:calc((100% + var(--x)*2)/var(--s));height:var(--h);margin:calc(var(--x)*-1);transform:scale(var(--s));transform-origin:0 0;filter:brightness(1.09)}
 .talk-box>div:last-child{width:100%;max-width:460px;justify-self:center}
 
 /* guide */
@@ -124,3 +124,6 @@ dialog h2{font-size:clamp(1.7rem,5vw,2.3rem);color:var(--pink);margin-bottom:1re
 dialog form{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:1}
 .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);font:600 1.6rem/1 var(--body);cursor:pointer}
 html:has(dialog[open]){overflow:hidden}
+@media (max-width:860px){.sig{right:0;bottom:0;background:rgba(255,255,255,.88);padding:.6rem 16px .5rem 1rem;border-radius:16px 0 0 0}}
+.cover{border-radius:6px;box-shadow:0 8px 24px rgba(20,23,74,.18)}
+dialog h2{min-height:44px;align-content:center}
