@@ -78,7 +78,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .talk-copy p{font-size:1.08rem;max-width:34ch}
 
 /* Zoho Forms embed slot */
-.zf{width:100%;min-height:640px;border:0;display:block;background:transparent}
+.zf{width:100%;min-height:530px;border:0;display:block;background:transparent}
 .zf-guide{min-height:200px}
 
 /* guide */
@@ -114,3 +114,11 @@ footer{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .guide .btn{justify-self:start;margin-top:.6rem}
 .consent{font-size:.85rem;color:var(--muted);margin-top:.75rem}
+
+/* popup form */
+dialog{width:min(600px,calc(100vw - 24px));max-width:none;max-height:92dvh;overflow:auto;border:0;border-radius:22px;padding:1.5rem;background:var(--pale);color:var(--ink)}
+dialog::backdrop{background:rgba(20,23,74,.6)}
+dialog h2{font-size:clamp(1.7rem,5vw,2.3rem);color:var(--pink);margin-bottom:1rem;padding-right:3rem}
+dialog form{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:1}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);font:600 1.6rem/1 var(--body);cursor:pointer}
+html:has(dialog[open]){overflow:hidden}

@@ -43,7 +43,7 @@
       <div class="rule"></div>
       <p class="tag">Mais clientes. Mais dinheiro.</p>
       <p class="lead">Quer começar a limpar mais casas, preencher os dias livres do seu schedule ou aprender a conquistar seus próprios clientes? A JCS Agency tem três opções para você.</p>
-      <a class="btn" href="#fale-com-a-yara">Agende sua consulta gratuita</a>
+      <a class="btn" data-popup="consulta" aria-haspopup="dialog" href="#fale-com-a-yara">Agende sua consulta gratuita</a>
     </div>
     <div class="hero-pic">
       <img src="assets/img/hero.jpg" alt="Yara Santos de braços abertos, com casas em miniatura" width="1448" height="1086">
@@ -131,5 +131,15 @@
 </footer>
 <script>/* Zoho Forms auto-height: the form posts "formperma|height" when ?zf_rszfm=1 */
 addEventListener('message',function(e){if(typeof e.data!=='string')return;var d=e.data.split('|');var h=parseFloat(d[1]);if(d.length<2||!(h>0))return;document.querySelectorAll('iframe.zf').forEach(function(f){if(f.src.indexOf(d[0])>-1)f.style.height=Math.ceil(h+15)+'px';});});</script>
+<dialog id="consulta" aria-labelledby="consulta-t">
+  <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
+  <h2 id="consulta-t">Agende sua consulta gratuita</h2>
+  <iframe class="zf" title="Agende sua consulta gratuita — formulário" data-src="https://forms.zohopublic.com/juliascleaningservices1/form/JCSAgencyConsultaPT/formperma/QRYB9Zb5okFEzYduKLhFtL9drSS9eKD1IEcx9QBJNHM?zf_rszfm=1"></iframe>
+  <p class="consent">Ao enviar, você concorda em receber mensagens SMS da JCS Agency. Responda STOP para sair.</p>
+</dialog>
+<script>/* Popup form; without JS the button just scrolls to the form */
+document.querySelectorAll('[data-popup]').forEach(function(b){var d=document.getElementById(b.dataset.popup);if(!d||!d.showModal)return;
+b.addEventListener('click',function(e){e.preventDefault();var f=d.querySelector('iframe');if(!f.src)f.src=f.dataset.src;d.showModal();});
+d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});});</script>
 </body>
 </html>
